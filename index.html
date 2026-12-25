@@ -1,310 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Para mi amor 🌼</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Para Sofía, en Navidad</title>
+<meta name="claude:search" content="Carta de Navidad interactiva con un sobre que se abre, música y un arbolito que se enciende. Incluye felicitación y disculpa. Fondo de noche nevada.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --cream: #FFF7E6;
-    --cream-2: #FFFDF6;
-    --marigold: #F3B93B;
-    --marigold-deep: #D98E1E;
-    --leaf: #7C9A5E;
-    --leaf-deep: #5A7A42;
-    --ink: #4A3A1E;
-    --ink-soft: #7A6640;
-    --line: rgba(74,58,30,0.14);
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  html{ scroll-padding-top: env(safe-area-inset-top, 0px); }
-  *{ box-sizing: border-box; }
-
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --cream: #2A2216;
-      --cream-2: #211B12;
-      --ink: #F7ECD4;
-      --ink-soft: #D9C79E;
-      --line: rgba(247,236,212,0.16);
-    }
-  }
-  :root[data-theme="dark"]{
-    --cream: #2A2216;
-    --cream-2: #211B12;
-    --ink: #F7ECD4;
-    --ink-soft: #D9C79E;
-    --line: rgba(247,236,212,0.16);
-  }
-
-  html,body{ height:100%; }
-  body{
-    margin:0;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'Quicksand', sans-serif;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  /* ---------- Falling petals ---------- */
-  .petals{
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 5;
-    overflow: hidden;
-  }
-  .petal{
-    position: absolute;
-    top: -40px;
-    opacity: 0.85;
-    animation: fall linear infinite;
-  }
-  @keyframes fall{
-    0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); }
-    100% { transform: translateY(110vh) translateX(var(--drift)) rotate(360deg); }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .petal{ animation: none; display:none; }
-    .bloom, .heading span, .card{ animation: none !important; }
-  }
-
-  /* ---------- Layout ---------- */
-  .wrap{
-    position: relative;
-    z-index: 2;
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: clamp(28px, 6vw, 64px) 20px 60px;
-  }
-
-  .date-tag{
-    font-size: 0.8rem;
-    letter-spacing: 0.03em;
-    color: var(--marigold-deep);
-    background: rgba(243,185,59,0.15);
-    border: 1px solid rgba(243,185,59,0.4);
-    padding: 6px 16px;
-    border-radius: 999px;
-    margin-bottom: 22px;
-    font-weight: 600;
-  }
-
-  .bouquet{
-    width: min(320px, 70vw);
-    height: auto;
-    margin-bottom: 6px;
-    animation: bloom-in 1.1s cubic-bezier(.2,.8,.2,1) both;
-  }
-  @keyframes bloom-in{
-    0%{ transform: scale(0.75) translateY(18px); opacity: 0; }
-    100%{ transform: scale(1) translateY(0); opacity: 1; }
-  }
-
-  h1.heading{
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    text-align: center;
-    line-height: 1.05;
-    margin: 8px 0 6px;
-    font-size: clamp(2.1rem, 7vw, 3.4rem);
-    color: var(--ink);
-  }
-  h1.heading em{
-    font-style: italic;
-    color: var(--marigold-deep);
-  }
-
-  .subtitle{
-    text-align: center;
-    color: var(--ink-soft);
-    font-size: clamp(1rem, 3vw, 1.15rem);
-    max-width: 46ch;
-    margin: 0 0 34px;
-  }
-
-  .card{
-    background: var(--cream-2);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    max-width: 620px;
-    width: 100%;
-    padding: clamp(26px, 5vw, 46px);
-    box-shadow: 0 20px 60px -30px rgba(74,58,30,0.35);
-  }
-
-  .card p{
-    font-family: 'Fraunces', serif;
-    font-size: clamp(1.05rem, 2.6vw, 1.28rem);
-    line-height: 1.65;
-    margin: 0 0 20px;
-    color: var(--ink);
-  }
-  .card p:last-of-type{ margin-bottom: 0; }
-
-  .signoff{
-    margin-top: 28px;
-    text-align: right;
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 1.15rem;
-    color: var(--marigold-deep);
-  }
-
-  .divider{
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 30px 0;
-    color: var(--marigold-deep);
-  }
-  .divider::before, .divider::after{
-    content:"";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-  }
-
-  .footer-note{
-    margin-top: 34px;
-    text-align: center;
-    color: var(--ink-soft);
-    font-size: 0.9rem;
-    max-width: 40ch;
-  }
-
-  .name{
-    display:inline-block;
-    color: var(--marigold-deep);
-    font-weight: 700;
-  }
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--noche:#14284b;--papel:#fffaf0;--tinta:#2b2233;--rojo:#b3263e;--oro:#f4c55c;--pino:#1f6b4f}
+*{box-sizing:inherit}
+html,body{min-height:100%;margin:0}
+body{background:linear-gradient(#0d1b38,var(--noche) 60%,#2c4a7c);color:var(--tinta);font:17px/1.7 Lora,Georgia,serif;display:flex;align-items:center;justify-content:center;padding:64px 16px 24px}
+section{display:none;width:100%;max-width:460px;background:var(--papel);border-radius:6px;padding:28px 24px;text-align:center;position:relative;z-index:1;border-top:8px solid var(--rojo)}
+section.on{display:block}
+h1,h2{font-family:'Dancing Script',cursive;color:var(--rojo);line-height:1.2;margin:0 0 12px}
+h1{font-size:2.5rem}h2{font-size:2rem}
+button{font:inherit;border:0;border-radius:40px;padding:11px 22px;margin:6px;background:var(--rojo);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+button.sec{background:var(--pino)}
+button:disabled{opacity:.4;cursor:default}
+#sello{width:110px;height:110px;border-radius:50%;font-size:3rem;box-shadow:0 0 0 7px #d8566b}
+#musica{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:3;background:#ffffff26;display:none}
+svg{width:230px;max-width:100%}
+.bola{cursor:pointer;fill:#8a93a6}
+.bola.luz{fill:var(--oro);filter:drop-shadow(0 0 6px var(--oro))}
+#frase{min-height:5.2em;margin:4px 0}
+.copo{position:fixed;top:-20px;color:#fff;opacity:.7;pointer-events:none;animation:caer linear infinite}
+@keyframes caer{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.copo{display:none}}
 </style>
 </head>
 <body>
+<button id="musica">♪ Pausar música</button>
 
-<div class="petals" id="petals"></div>
+<section class="on">
+<h1>Para Sofía</h1>
+<p>Tienes una carta de Navidad. Sube el volumen y toca el sello.</p>
+<button id="sello" aria-label="Abrir la carta">♥</button>
+</section>
 
-<div class="wrap">
-  <div class="date-tag">21 de septiembre · Día de las flores amarillas</div>
+<section>
+<h2>Feliz Navidad, mi amor</h2>
+<p>Quería hacerte este pequeño detalle. Sé que no podremos vernos, y quería decirte feliz Navidad y desearte todo lo más lindo.</p>
+<p>Te amo tanto, Sofía. Ya son 4 años a tu lado y otra Navidad estando contigo. Desearía estar contigo en este momento para poder compartir tiempo a tu lado. Te extraño tanto, mi amor. Pásala súper lindo. Te amo mucho, feliz Navidad, hermosa.</p>
+<p>Aunque esta noche no pueda abrazarte, quiero que sientas que estoy pensando en ti. Ojalá tu Navidad esté llena de risas, de cosas ricas y de mucha paz, porque mereces todo eso y más. Gracias por estos 4 años y por cada momento que hemos compartido. Mi mejor regalo es tenerte en mi vida.</p>
+<button class="sigue">Encender nuestro arbolito</button>
+</section>
 
-  <svg class="bouquet" viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <!-- stems -->
-    <path d="M150 220 C150 170 140 140 130 110" stroke="#5A7A42" stroke-width="4" stroke-linecap="round"/>
-    <path d="M150 220 C150 170 160 140 175 100" stroke="#5A7A42" stroke-width="4" stroke-linecap="round"/>
-    <path d="M150 220 C150 170 152 150 152 120" stroke="#5A7A42" stroke-width="4" stroke-linecap="round"/>
-    <path d="M150 220 C150 175 120 150 95 130" stroke="#5A7A42" stroke-width="4" stroke-linecap="round"/>
-    <path d="M150 220 C150 175 185 155 205 135" stroke="#5A7A42" stroke-width="4" stroke-linecap="round"/>
-    <!-- leaves -->
-    <path d="M140 165 C120 160 108 172 102 188 C122 190 138 182 140 165Z" fill="#7C9A5E"/>
-    <path d="M162 150 C182 145 196 156 202 172 C182 176 165 168 162 150Z" fill="#7C9A5E"/>
+<section>
+<h2>Una luz por cada año</h2>
+<svg viewBox="0 0 200 220" aria-label="Árbol de Navidad">
+<path fill="#1f6b4f" d="M100 25 145 90H125L165 145H140L180 195H20L60 145H35L75 90H55Z"/>
+<rect x="88" y="195" width="24" height="22" fill="#7a4b2a"/>
+<text x="100" y="30" text-anchor="middle" font-size="34" fill="#f4c55c">★</text>
+<circle class="bola" tabindex="0" cx="100" cy="72" r="11"/>
+<circle class="bola" tabindex="0" cx="78" cy="122" r="11"/>
+<circle class="bola" tabindex="0" cx="125" cy="135" r="11"/>
+<circle class="bola" tabindex="0" cx="90" cy="175" r="11"/>
+</svg>
+<p id="frase">Toca las cuatro esferas.</p>
+<button class="sigue" id="seguirArbol" disabled>Tengo algo más que decirte</button>
+</section>
 
-    <!-- flower 1 (large, center) -->
-    <g transform="translate(150,105)">
-      <g fill="#F3B93B">
-        <ellipse rx="16" ry="26" transform="rotate(0)"/>
-        <ellipse rx="16" ry="26" transform="rotate(45)"/>
-        <ellipse rx="16" ry="26" transform="rotate(90)"/>
-        <ellipse rx="16" ry="26" transform="rotate(135)"/>
-        <ellipse rx="16" ry="26" transform="rotate(180)"/>
-        <ellipse rx="16" ry="26" transform="rotate(225)"/>
-        <ellipse rx="16" ry="26" transform="rotate(270)"/>
-        <ellipse rx="16" ry="26" transform="rotate(315)"/>
-      </g>
-      <circle r="14" fill="#D98E1E"/>
-    </g>
+<section>
+<h2>Perdóname</h2>
+<p>Quería pedirte perdón por todo lo que ha estado pasando. Ahora sé que cometí varios errores y me equivoqué al pensar que lo que hacía arreglaría algo.</p>
+<p>Sabes cómo te amo y cuánto me importas. Sofía, eres tú quien me hace tan feliz. Y sí, estuve jugando porque me desanimaba; te quería escribir y no sabía qué decirte. No quería seguir haciéndote daño.</p>
+<p>Perdóname muchísimo, no sabes cuánto te amo. Quiero mejorar y cambiar, como lo he estado intentando, para ser feliz a tu lado. Sé que las palabras no bastan, por eso quiero demostrártelo con hechos.</p>
+<p>Te amo muchísimo. Besos, hermosa.</p>
+<button class="sigue">Una última cosa</button>
+</section>
 
-    <!-- flower 2 -->
-    <g transform="translate(95,95) scale(0.8)">
-      <g fill="#F6C863">
-        <ellipse rx="16" ry="26" transform="rotate(20)"/>
-        <ellipse rx="16" ry="26" transform="rotate(65)"/>
-        <ellipse rx="16" ry="26" transform="rotate(110)"/>
-        <ellipse rx="16" ry="26" transform="rotate(155)"/>
-        <ellipse rx="16" ry="26" transform="rotate(200)"/>
-        <ellipse rx="16" ry="26" transform="rotate(245)"/>
-        <ellipse rx="16" ry="26" transform="rotate(290)"/>
-        <ellipse rx="16" ry="26" transform="rotate(335)"/>
-      </g>
-      <circle r="14" fill="#C97D14"/>
-    </g>
-
-    <!-- flower 3 -->
-    <g transform="translate(205,90) scale(0.75)">
-      <g fill="#F3B93B">
-        <ellipse rx="16" ry="26" transform="rotate(10)"/>
-        <ellipse rx="16" ry="26" transform="rotate(55)"/>
-        <ellipse rx="16" ry="26" transform="rotate(100)"/>
-        <ellipse rx="16" ry="26" transform="rotate(145)"/>
-        <ellipse rx="16" ry="26" transform="rotate(190)"/>
-        <ellipse rx="16" ry="26" transform="rotate(235)"/>
-        <ellipse rx="16" ry="26" transform="rotate(280)"/>
-        <ellipse rx="16" ry="26" transform="rotate(325)"/>
-      </g>
-      <circle r="14" fill="#D98E1E"/>
-    </g>
-
-    <!-- small bud -->
-    <g transform="translate(130,130) scale(0.5)">
-      <g fill="#F6C863">
-        <ellipse rx="16" ry="26" transform="rotate(30)"/>
-        <ellipse rx="16" ry="26" transform="rotate(75)"/>
-        <ellipse rx="16" ry="26" transform="rotate(120)"/>
-        <ellipse rx="16" ry="26" transform="rotate(165)"/>
-        <ellipse rx="16" ry="26" transform="rotate(210)"/>
-        <ellipse rx="16" ry="26" transform="rotate(255)"/>
-        <ellipse rx="16" ry="26" transform="rotate(300)"/>
-        <ellipse rx="16" ry="26" transform="rotate(345)"/>
-      </g>
-      <circle r="14" fill="#C97D14"/>
-    </g>
-  </svg>
-
-  <h1 class="heading">Feliz día de las<br><em>flores amarillas</em>,<br>mi amor</h1>
-  <p class="subtitle">Un pequeño ramo digital para el 21 de septiembre, hecho con las mismas ganas de siempre de hacerte sonreír.</p>
-
-  <div class="card">
-    <p>Hoy es 21, el día de las flores amarillas, y aunque sea con estas letras, quería hacerte llegar algo. 🌼</p>
-    <p>Yo no soy de muchos detalles y pues no sé expresarme tan bien, pero tú te mereces todo, mi amor.</p>
-    <p>No pude verte hoy y pues no pude darte lo que quería, pero si puedo darte esto, hecho despacito y con muchas ganas de que te saque una sonrisa.</p>
-    <div class="divider">🌼</div>
-    <p>Eres la mejor, mi amor. Te amo con todo mi corazón, <span class="name">Sofía</span>. 💛</p>
-    <p class="signoff">— eres y serás todo para mí</p>
-  </div>
-
-  <p class="footer-note">Hecho especialmente para ti, con flores amarillas de mentira y sentimientos de verdad. Te amo. 🌼💛</p>
-</div>
+<section>
+<h2>¿Me das otra oportunidad?</h2>
+<p>Responde con el corazón. Cualquier respuesta está bien.</p>
+<button id="si">Sí, te perdono</button>
+<button class="sec" id="tiempo">Necesito un poco de tiempo</button>
+<p id="resp" aria-live="polite"></p>
+</section>
 
 <script>
-  const container = document.getElementById('petals');
-  const total = 18;
-  for(let i=0;i<total;i++){
-    const p = document.createElement('div');
-    p.className = 'petal';
-    const size = 10 + Math.random()*14;
-    const left = Math.random()*100;
-    const duration = 8 + Math.random()*10;
-    const delay = Math.random()*10;
-    const drift = (Math.random()*140 - 70) + 'px';
-    p.style.left = left + 'vw';
-    p.style.width = size + 'px';
-    p.style.height = size + 'px';
-    p.style.setProperty('--drift', drift);
-    p.style.animationDuration = duration + 's';
-    p.style.animationDelay = '-' + delay + 's';
-    p.innerHTML = `<svg viewBox="0 0 20 20" width="100%" height="100%">
-      <ellipse cx="10" cy="10" rx="6" ry="9" fill="${Math.random() > 0.5 ? '#F3B93B' : '#F6C863'}" />
-    </svg>`;
-    container.appendChild(p);
-  }
-</script>
+const $=s=>document.querySelector(s), pags=[...document.querySelectorAll('section')];
+let n=0;
+function sigue(){pags[n].classList.remove('on');pags[++n].classList.add('on');scrollTo(0,0)}
+document.querySelectorAll('.sigue').forEach(b=>b.onclick=sigue);
 
+/* Noche de paz (1818), tocada como cajita musical */
+const notas={E:329.6,G:392,A:440,B:493.9,C:523.3,D:587.3};
+const mel="G1.5 A.5 G1 E3 G1.5 A.5 G1 E3 D2 D1 B3 C2 C1 G3 A2 A1 C1.5 B.5 A1 G1.5 A.5 G1 E3".split(' ');
+let ctx,timer,i=0;
+function tocar(){
+  const k=mel[i],d=parseFloat(k.slice(1))*.55,t=ctx.currentTime;
+  [1,2].forEach(m=>{const o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.value=notas[k[0]]*m;g.gain.setValueAtTime(.16/(m*m),t);
+    g.gain.exponentialRampToValueAtTime(.001,t+d+.5);
+    o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d+.5)});
+  i=(i+1)%mel.length;
+  timer=setTimeout(tocar,d*1000+(i?0:1500));
+}
+$('#sello').onclick=()=>{
+  try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();tocar();$('#musica').style.display='block'}catch(e){}
+  sigue();
+};
+$('#musica').onclick=()=>{
+  if(timer){clearTimeout(timer);timer=null;$('#musica').textContent='♪ Poner música'}
+  else{ctx.resume();tocar();$('#musica').textContent='♪ Pausar música'}
+};
+
+const frases=["Año 1: gracias por llegar a mi vida.","Año 2: gracias por quedarte a mi lado.","Año 3: gracias por hacerme tan feliz.","Año 4: quiero cuidarte mejor de lo que lo he hecho."];
+let luces=0;
+document.querySelectorAll('.bola').forEach(b=>{
+  b.onclick=()=>{if(b.classList.contains('luz'))return;b.classList.add('luz');$('#frase').textContent=frases[luces++];if(luces===4)$('#seguirArbol').disabled=false};
+  b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.onclick()}};
+});
+$('#si').onclick=()=>$('#resp').textContent="Gracias, mi amor. Voy a cuidar esta oportunidad. Escríbeme, quiero saber de ti. ♥";
+$('#tiempo').onclick=()=>$('#resp').textContent="Lo entiendo. Tómate el tiempo que necesites. Te amo y aquí estaré cuando quieras hablar.";
+
+for(let c=0;c<28;c++){const s=document.createElement('span');s.className='copo';s.textContent='❄';
+  s.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*12}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*14}s`;
+  document.body.appendChild(s)}
+</script>
 </body>
 </html>
